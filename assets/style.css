@@ -1,0 +1,227 @@
+/* =========================================
+   🌍 AI Weather Intelligence Platform
+   Neon & Glassmorphism Theme (Futuristic)
+   ========================================= */
+
+:root {
+  /* Color Scheme Variables */
+  --bg-primary: #050816;
+  --bg-secondary: #0B1120;
+  --card-bg: rgba(17, 24, 39, 0.7); /* cards color with transparency for glass */
+  --card-border: rgba(56, 189, 248, 0.15); /* subtle neon blue border */
+  --card-internal-light: rgba(255, 255, 255, 0.05); /* internal reflection */
+
+  /* Accents */
+  --primary-blue: #3B82F6;
+  --neon-blue: #38BDF8;
+  --cyan-accent: #22D3EE;
+  --purple-accent: #8B5CF6;
+
+  /* Weather Specific */
+  --rain-blue: #60A5FA;
+  --storm-orange: #F59E0B;
+  --critical-red: #EF4444;
+
+  /* Severity (Alerts) */
+  --sev-low: #10B981;    /* 🟢 Low */
+  --sev-medium: #FBBF24; /* 🟡 Medium */
+  --sev-high: #F97316;   /* 🟠 High */
+  --sev-critical: #EF4444; /* 🔴 Critical */
+}
+
+/* =========================================
+   1. Global Styling & Overrides
+   ========================================= */
+
+[data-testid="stAppViewContainer"] {
+    background-color: var(--bg-primary);
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"] {
+    background-color: var(--bg-secondary);
+    border-right: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+/* Base text color */
+/* Custom subheaders - FIXED */
+/* Custom subheaders - SHARP AND CLEAR */
+h1, h2, h3, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+    color: #FFFFFF !important;
+    text-shadow: none !important; /* This removes the blurry glow completely */
+    background: none !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+/* Improve header look */
+header {visibility: hidden;}
+footer {visibility: hidden;}
+
+/* Custom subheaders */
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 50%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =========================================
+   2. Glassmorphism Card Style
+   Used for Standard Metric Cards (st.metric)
+   ========================================= */
+
+[data-testid="metric-container"] {
+    background-color: var(--card-bg) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 12px !important;
+    padding: 18px !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle internal glass reflection */
+[data-testid="metric-container"]::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--card-internal-light) 0%, rgba(255,255,255,0) 60%);
+    pointer-events: none;
+}
+
+/* Improve metric label/value styling */
+[data-testid="stMetricLabel"] p {
+    font-size: 14px !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+[data-testid="stMetricValue"] div {
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+/* Neon Blue for standard deltas */
+[data-testid="stMetricDelta"] div[data-testid="stMetricDeltaIconU"] {
+    color: var(--neon-blue) !important;
+}
+
+/* Default standard color for all metrics (like in the image) */
+[data-testid="metric-container"] h2, [data-testid="metric-container"] h3 {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--neon-blue) !important;
+}
+
+/* =========================================
+   3. Custom HTML components (Neon/Glowing)
+   ========================================= */
+
+/* Generic Glowing Card (Base Style) */
+.custom-card {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px;
+    position: relative;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Text Accent Colors based on variables */
+.text-accent-primary-blue { color: var(--primary-blue) !important; text-shadow: 0 0 8px rgba(59, 130, 246, 0.4); }
+.text-accent-neon-blue { color: var(--neon-blue) !important; text-shadow: 0 0 8px rgba(56, 189, 248, 0.4); }
+.text-accent-rain-blue { color: var(--rain-blue) !important; text-shadow: 0 0 8px rgba(96, 165, 250, 0.4); }
+.text-accent-storm-orange { color: var(--storm-orange) !important; text-shadow: 0 0 8px rgba(245, 158, 11, 0.4); }
+
+/* Delta/Condition specific overrides */
+.feels-like-delta { color: rgba(255, 255, 255, 0.6); font-size: 14px; margin-top: -10px; margin-bottom: 5px; }
+.main-condition-text { font-size: 18px; font-weight: 600; text-shadow: 0 0 10px rgba(96, 165, 250, 0.3); }
+
+/* =========================================
+   4. Alert Feature Styling (Severity/Glow/Pulse)
+   ========================================= */
+
+/* Glowing Colored Borders & Pulse Animations for Alerts */
+.glowing-border {
+    position: relative;
+}
+
+.glowing-border-sev-low { border-color: var(--sev-low); box-shadow: 0 0 15px var(--sev-low); }
+.glowing-border-sev-medium { border-color: var(--sev-medium); box-shadow: 0 0 15px var(--sev-medium); }
+.glowing-border-sev-high { border-color: var(--sev-high); box-shadow: 0 0 15px var(--sev-high); }
+.glowing-border-sev-critical { border-color: var(--sev-critical); box-shadow: 0 0 15px var(--sev-critical); }
+
+/* Pulsing effect only for high/critical severity alerts */
+.pulse-glow-high {
+    animation: pulseHigh 1.8s infinite;
+}
+.pulse-glow-critical {
+    animation: pulseCritical 1.5s infinite;
+}
+
+@keyframes pulseHigh {
+    0% { box-shadow: 0 0 15px var(--sev-high); }
+    50% { box-shadow: 0 0 25px var(--sev-high); }
+    100% { box-shadow: 0 0 15px var(--sev-high); }
+}
+
+@keyframes pulseCritical {
+    0% { box-shadow: 0 0 15px var(--sev-critical); }
+    50% { box-shadow: 0 0 30px var(--sev-critical); }
+    100% { box-shadow: 0 0 15px var(--sev-critical); }
+}
+
+/* Target default metric containers with high deltas for specific colors */
+[data-testid="metric-container"] div[data-testid="stMetricDeltaIconU"] span:contains("High") {
+    color: var(--sev-critical) !important;
+}
+
+/* Reusable alert card component HTML class structure */
+.neon-alert-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+.neon-alert-card .card-header { font-size: 14px; color: rgba(255, 255, 255, 0.7); display: flex; align-items: center; gap: 8px; margin-bottom: 5px;}
+.neon-alert-card .card-value { font-size: 32px; font-weight: 700; margin-bottom: -5px;}
+.neon-alert-card .card-severity { font-size: 14px; text-transform: uppercase; letter-spacing: 1px;}
+
+/* =========================================
+   5. General Layout Fixes
+   ========================================= */
+
+/* Search bar and Inputs */
+[data-testid="stTextInput"] div[data-baseweb="input"] {
+    background-color: var(--bg-secondary);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 8px;
+    color: #FFFFFF;
+}
+
+[data-testid="stTextInput"] label p { color: rgba(255,255,255,0.7) !important; }
+
+[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
+    border-color: var(--cyan-accent);
+    box-shadow: 0 0 10px var(--cyan-accent);
+}
+
+/* "Saved Locations" Expanders styling to look like glass cards */
+.stExpander div[data-testid="stExpanderDetails"] {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 10px;
+}
+.stExpander {
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    backdrop-filter: blur(10px);
+}

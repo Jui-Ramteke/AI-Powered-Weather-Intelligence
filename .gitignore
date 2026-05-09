@@ -1,0 +1,11 @@
+# Python environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Local Database
+weather_data.db
+
+# Streamlit/OS files
+.streamlit/
+.DS_Store
