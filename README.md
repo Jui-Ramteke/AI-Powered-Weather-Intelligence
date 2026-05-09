@@ -1,5 +1,9 @@
 # 🌍 AI-Powered Weather Intelligence Platform
 
+This project is a sophisticated **AI-Powered Weather Intelligence Platform**, developed as a final-year Computer Science Engineering capstone. It transforms raw meteorological data into a high-fidelity command center, utilizing real-time telemetry, predictive AI scoring, and geospatial mapping to identify and log atmospheric anomalies.
+
+---
+
 ### 🛠️ Project Overview
 This platform is an enterprise-grade solution designed to monitor, analyze, and predict meteorological events. Unlike standard weather apps, this system utilizes a custom **AI Logic Engine** to calculate risk scores and generate automated security alerts. It provides a full-stack experience featuring real-time data streaming, database persistence, and professional-grade document generation.
 
@@ -34,6 +38,7 @@ Standard meteorological tools often provide raw data without context, making it 
 ---
 
 ### 📂 Folder Structure
+
 ```text
 Weather-Intelligence-Platform/
 ├── app.py                      # Main landing page & routing
@@ -52,50 +57,50 @@ Weather-Intelligence-Platform/
 │   └── style.css               # Custom Glassmorphism styling
 ├── images/                     # System screenshots
 └── weather_data.db             # Local SQLite database
----
+```
+🚀 How to Run
+Clone the Repository:
 
-### 🚀 How to Run
-1.  **Clone the Repository:**
-    ```bash
-    git clone [https://github.com/Jui-Ramteke/AI-Powered-Weather-Intelligence.git](https://github.com/Jui-Ramteke/AI-Powered-Weather-Intelligence.git)
-    cd AI-Powered-Weather-Intelligence
-    ```
-2.  **Install Dependencies:**
-    ```bash
+Bash
+git clone https://github.com/Jui-Ramteke/AI-Powered-Weather-Intelligence.git
+cd AI-Powered-Weather-Intelligence
+Install Dependencies:
+
+Bash
     pip install streamlit pandas requests folium streamlit-folium plotly sqlalchemy fpdf2
     ```
-3.  **Execute Platform:**
-    ```bash
-    streamlit run app.py
-    ```
 
----
+3.  **Execute Platform:**
+    
+```bash
+    streamlit run app.py
+```
 
 ### 🖼️ Screenshots & Sample Output
 
 | **1. Command Center Overview** | **2. Real-Time Dashboard** |
 | :---: | :---: |
-| ![Command Center](images/1.png) | ![Dashboard](images/2.png) |
+| <img src="images/1.png" width="400"/> | <img src="images/2.png" width="400"/> |
 | *System health and module navigation* | *Live telemetry and AI alert cards* |
 
 | **3. Predictive Analytics** | **4. Alert Security Log** |
 | :---: | :---: |
-| ![Forecast](images/3.png) | ![Security Log](images/4.png) |
+| <img src="images/3.png" width="400"/> | <img src="images/4.png" width="400"/> |
 | *7-day trendlines and AI insights* | *Historical audit trail of weather breaches* |
 
 | **5. Reporting Hub** | **6. CSV Alert Export** |
 | :---: | :---: |
-| ![Analytics](images/5.png) | ![CSV Export](images/6.png) |
+| <img src="images/5.png" width="400"/> | <img src="images/6.png" width="400"/> |
 | *Incident vs. Wind hybrid telemetry* | *Raw database extract for spreadsheet analysis* |
 
 | **7. Professional PDF Report** | **8. Daily Forecast CSV** |
 | :---: | :---: |
-| ![PDF Report](images/7.png) | ![Forecast CSV](images/8.png) |
+| <img src="images/7.png" width="400"/> | <img src="images/8.png" width="400"/> |
 | *Automated executive summary document* | *Exportable predictive timeline data* |
 
 | **9. Master Database Archive** | **10. System Configuration** |
 | :---: | :---: |
-| ![Database](images/9.png) | ![Settings](images/10.png) |
+| <img src="images/9.png" width="400"/> | <img src="images/10.png" width="400"/> |
 | *Direct view of the SQL persistence layer* | *AI threshold and API calibration* |
 
 ---
@@ -107,6 +112,7 @@ Weather-Intelligence-Platform/
 *   **UI/UX Design:** Implementing custom CSS and glassmorphism in a Streamlit environment.
 
 ---
+
 👨‍💻 Author Jui Ramteke
 
 Email: juiramteke20@gmail.com
@@ -116,5 +122,3 @@ GitHub: https://github.com/Jui-Ramteke
 LinkedIn: https://www.linkedin.com/in/jui-ramteke/
 
 Instagram: https://www.instagram.com/jui_ramteke_/
-
----
