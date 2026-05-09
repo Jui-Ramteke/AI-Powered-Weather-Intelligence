@@ -62,8 +62,11 @@ Weather-Intelligence-Platform/
 Clone the Repository:
 
 Bash
+
 git clone https://github.com/Jui-Ramteke/AI-Powered-Weather-Intelligence.git
+
 cd AI-Powered-Weather-Intelligence
+
 Install Dependencies:
 
 Bash
